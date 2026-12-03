@@ -2,6 +2,8 @@
 package relatorio;
 
 import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.net.URL;
 import java.util.List;
 import java.util.Map;
 
@@ -79,6 +81,8 @@ public class relatorioExcel {
                 planilha.setColumnWidth(0, 11000);
                 planilha.setColumnWidth(1, 7500);
                 planilha.setColumnWidth(2, 5000);
+                planilha.setColumnWidth(3, 1200);
+                planilha.setColumnWidth(4, 6500);
 
                 int linha = 0;
 
@@ -90,6 +94,10 @@ public class relatorioExcel {
                 criarDado(planilha, linha++,
                         "Numero da Pokedex",
                         String.valueOf(p.getId()), normal, normal);
+
+                // IMAGEM DO POKEMON
+
+                inserirImagem(planilha, p.getImagem_url(), workbook, 4, 0);
 
                 linha++;
 
@@ -222,6 +230,65 @@ public class relatorioExcel {
 
         System.out.println(
                 "Relatorio Pokestats criado com sucesso!");
+    }
+
+    // INSERIR IMAGEM NA PLANILHA
+
+    private void inserirImagem(
+            Sheet planilha,
+            String imagemUrl,
+            Workbook workbook,
+            int coluna,
+            int linha) {
+
+        if (imagemUrl == null || imagemUrl.isBlank()) {
+            return;
+        }
+
+        try (InputStream entrada =
+                new URL(imagemUrl).openStream()) {
+
+            byte[] imagem = entrada.readAllBytes();
+
+            int tipoImagem = Workbook.PICTURE_TYPE_PNG;
+
+            if (imagemUrl.toLowerCase().contains(".jpg")
+                    || imagemUrl.toLowerCase().contains(".jpeg")) {
+                tipoImagem = Workbook.PICTURE_TYPE_JPEG;
+            }
+
+            int imagemId = workbook.addPicture(imagem, tipoImagem);
+
+            CreationHelper helper = workbook.getCreationHelper();
+
+            Drawing<?> desenho = planilha.createDrawingPatriarch();
+
+            ClientAnchor ancora = helper.createClientAnchor();
+
+            ancora.setCol1(coluna);
+            ancora.setRow1(linha);
+            ancora.setCol2(coluna + 1);
+            ancora.setRow2(linha + 5);
+
+            desenho.createPicture(ancora, imagemId);
+
+            for (int i = linha; i < linha + 5; i++) {
+                Row linhaExcel = planilha.getRow(i);
+
+                if (linhaExcel == null) {
+                    linhaExcel = planilha.createRow(i);
+                }
+
+                linhaExcel.setHeightInPoints(25);
+            }
+
+        } catch (Exception e) {
+
+            System.out.println(
+                    "Nao foi possivel carregar a imagem de "
+                    + planilha.getSheetName() + ": "
+                    + e.getMessage());
+        }
     }
 
     private CellStyle criarEstilo(

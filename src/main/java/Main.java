@@ -17,9 +17,7 @@ import util.menuRegiao;
 import bo.estatisticaBO;
 import api.PokemonApiService;
 import dto.PokemonDTO;
-import api.PokemonApiService;
-import dto.PokemonDTO;
-import relatorio.relatorioExcel;
+
 
 public class Main {
 
@@ -34,8 +32,6 @@ public class Main {
         treinadorDAO treinadorDAO = new treinadorDAO();
 
         PokemonApiService api = new PokemonApiService();
-        
-        relatorioExcel excel = new relatorioExcel();
         
         int opcao = 0;
 
@@ -1143,11 +1139,9 @@ public class Main {
 					    }
 					
 					    // INFORMAR FORMATO E MES
-					    System.out.print("\nDigite o formato competitivo (ex: ou): ");
-					    String formatoAnalise = scanner.nextLine();
-					
-					    System.out.print("Digite o mes de referencia (ex: 2026-10): ");
-					    String mesAnalise = scanner.nextLine();
+					 // FORMATO E MES DE REFERENCIA DEFINIDOS
+					    String formatoAnalise = "ou";
+					    String mesAnalise = "2026-10";
 					
 					    // REALIZAR ANALISE
 					    estatisticaBO estatisticaAnalise = new estatisticaBO();

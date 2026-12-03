@@ -1,6 +1,6 @@
 
 import java.sql.Connection;
-import util.conexao;
+
 
 public class testeconexao {
 

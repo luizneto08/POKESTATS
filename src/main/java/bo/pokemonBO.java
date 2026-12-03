@@ -3,9 +3,8 @@ package bo;
 
 import java.util.ArrayList;
 import dao.pokemonDAO;
-import model.equipe;
 import model.pokemon;
-import java.util.ArrayList;
+
 
 public class pokemonBO {
 
