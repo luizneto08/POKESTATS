@@ -1,11 +1,6 @@
 -- phpMyAdmin SQL Dump
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
---
--- Host: 127.0.0.1
--- Tempo de geração: 03/12/2026 às 22:53
--- Versão do servidor: 10.4.32-MariaDB
--- Versão do PHP: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -20,7 +15,7 @@ SET time_zone = "+00:00";
 --
 -- Banco de dados: `pokestats`
 CREATE DATABASE IF NOT EXISTS pokestats
-CHARACTER SET utf8mb4
+DEFAULT CHARACTER SET utf8mb4
 COLLATE utf8mb4_general_ci;
 
 USE pokestats;
@@ -42,12 +37,7 @@ CREATE TABLE `equipe` (
 --
 
 INSERT INTO `equipe` (`id`, `nome`, `treinador_id`) VALUES
-(2, 'principal', 2),
-(3, 'Teste', 4),
-(4, 'teste3', 5),
-(5, 'principal', 6),
-(6, 'ASH', 1),
-(7, 'Comp', 7);
+(1, 'Principal', 1);
 
 -- --------------------------------------------------------
 
@@ -66,35 +56,11 @@ CREATE TABLE `equipe_pokemon` (
 --
 
 INSERT INTO `equipe_pokemon` (`id`, `equipe_id`, `pokemon_id`) VALUES
-(6, 2, 5),
-(7, 2, 35),
-(16, 2, 149),
-(9, 2, 151),
-(8, 2, 578),
-(14, 3, 9),
-(11, 3, 25),
-(13, 3, 68),
-(15, 3, 94),
-(12, 3, 143),
-(17, 4, 6),
-(18, 4, 26),
-(19, 4, 94),
-(20, 4, 149),
-(21, 4, 448),
-(22, 5, 9),
-(24, 5, 25),
-(23, 5, 93),
-(25, 5, 384),
-(26, 6, 25),
-(29, 6, 94),
-(30, 6, 448),
-(27, 6, 865),
-(28, 6, 882),
-(32, 7, 68),
-(34, 7, 94),
-(33, 7, 130),
-(35, 7, 384),
-(31, 7, 815);
+(40, 1, 26),
+(36, 1, 94),
+(37, 1, 445),
+(38, 1, 612),
+(39, 1, 658);
 
 -- --------------------------------------------------------
 
@@ -7619,6 +7585,7 @@ INSERT INTO `pokemon` (`id`, `nome`, `altura`, `peso`, `imagem_url`) VALUES
 (604, 'eelektross', 2.1, 80.5, 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/604.png'),
 (609, 'chandelure', 1, 34.3, 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/609.png'),
 (611, 'fraxure', 1, 36, 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/611.png'),
+(612, 'haxorus', 1.8, 105.5, 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/612.png'),
 (614, 'beartic', 2.6, 260, 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/614.png'),
 (620, 'mienshao', 1.4, 35.5, 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/620.png'),
 (625, 'bisharp', 1.6, 70, 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/625.png'),
@@ -7789,13 +7756,8 @@ CREATE TABLE `treinador` (
 --
 
 INSERT INTO `treinador` (`id`, `nome`, `regiao`) VALUES
-(1, 'Ash Ketchum', 'Kanto'),
-(2, 'Luiz Neto', 'Unova'),
-(3, 'Teste2', 'Kanto'),
-(4, 'Adrian', 'Sinnoh'),
-(5, 'Luiz Junior', 'Hoenn'),
-(6, 'mae miriam', 'Johto'),
-(7, 'Solver_Unit', 'Galar');
+(1, 'Luiz Neto', 'Kanto'),
+(11, 'teste', 'Johto');
 
 --
 -- Índices para tabelas despejadas
@@ -7850,13 +7812,13 @@ ALTER TABLE `treinador`
 -- AUTO_INCREMENT de tabela `equipe`
 --
 ALTER TABLE `equipe`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de tabela `equipe_pokemon`
 --
 ALTER TABLE `equipe_pokemon`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=36;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
 
 --
 -- AUTO_INCREMENT de tabela `estatistica_competitiva`
@@ -7874,7 +7836,7 @@ ALTER TABLE `estatistica_movimento`
 -- AUTO_INCREMENT de tabela `treinador`
 --
 ALTER TABLE `treinador`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- Restrições para tabelas despejadas
