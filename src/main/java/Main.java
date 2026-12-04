@@ -28,9 +28,7 @@ public class Main {
         treinadorBO treinadorBO = new treinadorBO();
         equipeBO equipeBO = new equipeBO();
         pokemonBO pokemonBO = new pokemonBO();
-
         treinadorDAO treinadorDAO = new treinadorDAO();
-
         PokemonApiService api = new PokemonApiService();
         
         int opcao = 0;
@@ -326,17 +324,17 @@ public class Main {
 					            equipeEscolhida.getId()
 					        );
 					
-					        if (quantidade >= 5) {
+					        if (quantidade >= 6) {
 					            System.out.println("Essa equipe ja esta completa!");
 					            break;
 					        }
 					
 					        System.out.println("\n=== MONTANDO EQUIPE ===");
 					
-					        while (quantidade < 5) {
+					        while (quantidade < 6) {
 					
 					            System.out.println(
-					                "\nPokemon adicionados: " + quantidade + "/5"
+					                "\nPokemon adicionados: " + quantidade + "/6"
 					            );
 					
 					            System.out.print("Digite o nome ou ID do Pokemon: ");
@@ -414,7 +412,7 @@ public class Main {
 					        System.out.println("       EQUIPE COMPLETA!");
 					        System.out.println("==============================");
 					        System.out.println("Equipe: " + equipeEscolhida.getNome());
-					        System.out.println("5 Pokemon adicionados.");
+					        System.out.println("6 Pokemon adicionados.");
 					        System.out.println("Retornando ao menu principal...");
 					
 					    } catch (Exception e) {

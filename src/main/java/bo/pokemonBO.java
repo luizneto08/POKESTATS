@@ -138,7 +138,7 @@ public class pokemonBO {
             throw new IllegalArgumentException("Nome do Pokemon invalido!");
         }
 
-        if (contarPokemonDaEquipe(equipeId) >= 5) {
+        if (contarPokemonDaEquipe(equipeId) >= 6) {
             throw new IllegalArgumentException(
                 "A equipe ja esta completa!"
             );

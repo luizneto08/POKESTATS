@@ -183,8 +183,8 @@ public class pokemonDAO {
 
             try {
 
-                if (contarPokemonDaEquipe(conn, equipeId) >= 5) {
-                    throw new Exception("A equipe ja possui 5 Pokemon!");
+                if (contarPokemonDaEquipe(conn, equipeId) >= 6) {
+                    throw new Exception("A equipe ja possui 6 Pokemon!");
                 }
 
                 try (PreparedStatement stmt = conn.prepareStatement(verificarDuplicado)) {
